@@ -9,7 +9,7 @@ LLM: gemma4:e2b
 
 例：
 
-> python langchain_ollama_graphrag.py -q "NTTテクノクロスの前の会社名はなにか 。"
+\> python langchain_ollama_graphrag.py -q "NTTテクノクロスの前の会社名はなにか 。"
 
 
 質問を受け付けました: NTTテクノクロスの前の会社名はなにか。
