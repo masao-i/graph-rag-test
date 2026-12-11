@@ -86,10 +86,10 @@ def query_llm ( user_pmt: str):
         documents.append(text)
     
     pmt_all = ChatPromptTemplate.from_template('''\
-    以下のグラフ構造のみを踏まえて質問に回答してください。
+    以下のトリプルのみを踏まえて質問に回答してください。
 
 
-    グラフ構造: """
+    トリプル: """
     {context}
     """
 
@@ -101,7 +101,7 @@ def query_llm ( user_pmt: str):
 
 
     chain = (
-        { "context": lambda _: documents , "user_pmt": RunnablePassthrough() }
+        { "context": lambda _: records , "user_pmt": RunnablePassthrough() }
         | pmt_all
         | model
         | StrOutputParser()
