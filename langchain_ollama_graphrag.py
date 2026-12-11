@@ -101,7 +101,7 @@ def query_llm ( user_pmt: str):
 
 
     chain = (
-        { "context": lambda _: records , "user_pmt": RunnablePassthrough() }
+        { "context": lambda _: documents , "user_pmt": RunnablePassthrough() }
         | pmt_all
         | model
         | StrOutputParser()
